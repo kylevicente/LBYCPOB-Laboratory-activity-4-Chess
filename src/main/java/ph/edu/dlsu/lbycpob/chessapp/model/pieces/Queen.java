@@ -51,17 +51,46 @@ public class Queen extends ChessPiece {
      */
     @Override
     public boolean canMoveTo(int row, int col, ChessBoard board) {
+
         int rowDiff = Math.abs(row - this.row);
         int colDiff = Math.abs(col - this.col);
 
-        // Must move like rook or bishop
-        // TODO: Complete the polymorphic method canMoveTo()
+        // Queen moves horizontally, vertically, or diagonally
+        boolean straightMove =
+                (row == this.row && col != this.col) ||
+                        (col == this.col && row != this.row);
+
+        boolean diagonalMove =
+                rowDiff == colDiff && rowDiff != 0;
+
+        if (!straightMove && !diagonalMove) {
+            return false;
+        }
+
+        // Determine movement direction
+        int rowStep = Integer.compare(row, this.row);
+        int colStep = Integer.compare(col, this.col);
 
         // Check path is clear
-        // TODO: Complete the polymorphic method canMoveTo()
+        int currentRow = this.row + rowStep;
+        int currentCol = this.col + colStep;
+
+        while (currentRow != row || currentCol != col) {
+
+            if (board.pieceAt(currentRow, currentCol) != null) {
+                return false;
+            }
+
+            currentRow += rowStep;
+            currentCol += colStep;
+        }
 
         // Check destination
-        // TODO: Complete the polymorphic method canMoveTo()
+        ChessPiece destination = board.pieceAt(row, col);
+
+        if (destination != null && destination.getColor() == this.getColor()) {
+            return false;
+        }
 
         return !moveWouldCauseCheck(row, col, board);
     }

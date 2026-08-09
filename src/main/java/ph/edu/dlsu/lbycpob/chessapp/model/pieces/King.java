@@ -45,10 +45,27 @@ public class King extends ChessPiece {
      */
     @Override
     public boolean canMoveTo(int row, int col, ChessBoard board) {
+
         int rowDiff = Math.abs(row - this.row);
         int colDiff = Math.abs(col - this.col);
 
-        // TODO: Complete the polymorphic method canMoveTo()
+        // King moves exactly one square in any direction
+        if (rowDiff > 1 || colDiff > 1) {
+            return false;
+        }
+
+        // Cannot stay on the same square
+        if (rowDiff == 0 && colDiff == 0) {
+            return false;
+        }
+
+        // Check destination
+        ChessPiece destination = board.pieceAt(row, col);
+
+        // Cannot capture a piece of the same color
+        if (destination != null && destination.getColor() == this.getColor()) {
+            return false;
+        }
 
         return !moveWouldCauseCheck(row, col, board);
     }

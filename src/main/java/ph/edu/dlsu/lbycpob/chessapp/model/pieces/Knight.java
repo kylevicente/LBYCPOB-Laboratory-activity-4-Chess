@@ -52,16 +52,24 @@ public class Knight extends ChessPiece {
      */
     @Override
     public boolean canMoveTo(int row, int col, ChessBoard board) {
+
         int rowDiff = Math.abs(row - this.row);
         int colDiff = Math.abs(col - this.col);
 
-        // L-shape move
-
-        // TODO: Complete the polymorphic method canMoveTo()
+        // Knight moves in an L-shape:
+        // 2 squares in one direction and 1 square perpendicular
+        if (!((rowDiff == 2 && colDiff == 1) ||
+                (rowDiff == 1 && colDiff == 2))) {
+            return false;
+        }
 
         // Check destination
+        ChessPiece destination = board.pieceAt(row, col);
 
-        // TODO: Complete the polymorphic method canMoveTo()
+        // Cannot capture a piece of the same color
+        if (destination != null && destination.getColor() == this.getColor()) {
+            return false;
+        }
 
         return !moveWouldCauseCheck(row, col, board);
     }

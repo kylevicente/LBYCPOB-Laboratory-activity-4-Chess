@@ -50,15 +50,39 @@ public class Rook extends ChessPiece {
      */
     @Override
     public boolean canMoveTo(int row, int col, ChessBoard board) {
+
         if (row != this.row && col != this.col) {
-            return false; // Must move horizontally or vertically
+            return false;
         }
 
-        // Check path is clear
-        // TODO: Complete the polymorphic method canMoveTo()
+        // Cannot stay on the same square
+        if (row == this.row && col == this.col) {
+            return false;
+        }
+
+        // Check path
+        int rowStep = Integer.compare(row, this.row);
+        int colStep = Integer.compare(col, this.col);
+
+        int currentRow = this.row + rowStep;
+        int currentCol = this.col + colStep;
+
+        while (currentRow != row || currentCol != col) {
+
+            if (board.pieceAt(currentRow, currentCol) != null) {
+                return false;
+            }
+
+            currentRow += rowStep;
+            currentCol += colStep;
+        }
 
         // Check destination
-        // TODO: Complete the polymorphic method canMoveTo()
+        ChessPiece destination = board.pieceAt(row, col);
+
+        if (destination != null && destination.getColor() == this.getColor()) {
+            return false;
+        }
 
         return !moveWouldCauseCheck(row, col, board);
     }

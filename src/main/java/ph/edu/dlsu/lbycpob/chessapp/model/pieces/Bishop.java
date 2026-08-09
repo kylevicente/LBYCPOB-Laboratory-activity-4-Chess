@@ -39,10 +39,39 @@ public class Bishop extends ChessPiece {
      */
     @Override
     public boolean canMoveTo(int row, int col, ChessBoard board) {
+
         int rowDiff = Math.abs(row - this.row);
         int colDiff = Math.abs(col - this.col);
 
-        // TODO: Complete the polymorphic method canMoveTo()
+        // Bishop must move diagonally
+        if (rowDiff != colDiff || rowDiff == 0) {
+            return false;
+        }
+
+        // Determine diagonal direction
+        int rowStep = Integer.compare(row, this.row);
+        int colStep = Integer.compare(col, this.col);
+
+        // Check every square between the bishop and destination
+        int currentRow = this.row + rowStep;
+        int currentCol = this.col + colStep;
+
+        while (currentRow != row || currentCol != col) {
+
+            if (board.pieceAt(currentRow, currentCol) != null) {
+                return false;
+            }
+
+            currentRow += rowStep;
+            currentCol += colStep;
+        }
+
+        // Check destination
+        ChessPiece destination = board.pieceAt(row, col);
+
+        if (destination != null && destination.getColor() == this.getColor()) {
+            return false;
+        }
 
         return !moveWouldCauseCheck(row, col, board);
     }
